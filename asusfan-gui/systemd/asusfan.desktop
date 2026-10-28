@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=风扇控制
+Name[en]=ASUS Fan Control
+Comment=华硕笔记本风扇控制（自动温控 / 手动档位 / 温度曲线）
+Exec=/usr/local/bin/asusfan-gui
+Icon=asusfan
+Terminal=false
+Categories=System;Settings;HardwareSettings;
+Keywords=fan;asus;thermal;风扇;

@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 编辑器/系统
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# 备份文件（我们自己改代码时留的）
+*.bak
+*.bak-*
+*.orig
+*.disabled-*
+
+# 运行期产物
+*.log
+/tmp/
+
+# 本机实际配置（含个人机器参数，不要入库）
+# 示例配置用 config.ini.example
+config.local.ini

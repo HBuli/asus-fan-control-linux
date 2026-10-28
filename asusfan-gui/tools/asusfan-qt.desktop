@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=风扇控制
+Name[en]=ASUS Fan Control
+GenericName=Fan Control
+Comment=华硕笔记本风扇控制（自动温控 / 手动档位 / 温度曲线 / 实时转速）
+Comment[en]=ASUS laptop fan control (auto curve / manual levels / live RPM)
+Exec=/usr/local/bin/FS
+TryExec=/usr/local/bin/FS
+Icon=asusfan
+Terminal=false
+Categories=System;Settings;HardwareSettings;
+Keywords=fan;asus;thermal;rpm;风扇;温控;转速;
+StartupNotify=true
+StartupWMClass=asusfan

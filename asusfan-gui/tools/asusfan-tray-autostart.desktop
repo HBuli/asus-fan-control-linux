@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=风扇控制托盘
+Name[en]=ASUS Fan Control (tray)
+Comment=开机静默启动风扇控制并驻留系统托盘
+Comment[en]=Start fan control silently in the system tray
+Exec=/usr/local/bin/FS --tray
+TryExec=/usr/local/bin/FS
+Icon=asusfan
+Terminal=false
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
+X-KDE-autostart-after=panel
+StartupNotify=false

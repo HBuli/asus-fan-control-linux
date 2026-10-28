@@ -1,0 +1,161 @@
+
+===== 0. 环境 =====
+  日期                         2026-10-15T18:36:37+08:00
+  内核                         7.2.9-arch1-1
+  发行版                      Arch Linux
+  当前用户                   root (uid=0, root=1)
+  python3                        Python 3.14.8
+
+===== 1. 机型识别 =====
+  sys_vendor                     ASUSTeK COMPUTER INC.
+  product_name                   Zenbook UM5302TA_UM5302TA
+  product_version                1.0
+  board_name                     UM5302TA
+  board_version                  1.0
+  bios_version                   UM5302TA.313
+  bios_date                      09/10/2024
+  chassis_type                   10
+
+===== 2. 内核模块 =====
+  asus_wmi                       已加载
+  asus_nb_wmi                    已加载
+  asus_armoury                   已加载
+  asus_ec_sensors                不存在
+  asus_wmi_sensors               未加载(模块存在)
+  acpi_call                      不存在
+  ec_sys                         未加载(模块存在)
+  wmi_bmof                       已加载
+  k10temp                        已加载
+  nct6775                        未加载(模块存在)
+
+===== 3. hwmon 设备总览 =====
+  -- /sys/class/hwmon/hwmon0  name=ACAD
+
+  -- /sys/class/hwmon/hwmon1  name=acpitz
+       temp1_input 
+  -- /sys/class/hwmon/hwmon2  name=nvme
+       temp1_alarm temp1_crit temp1_input temp1_label temp1_max temp1_min temp2_input temp2_label temp2_max temp2_min temp3_input temp3_label temp3_max temp3_min 
+  -- /sys/class/hwmon/hwmon3  name=amdgpu
+       temp1_input temp1_label 
+  -- /sys/class/hwmon/hwmon4  name=k10temp
+       temp1_input temp1_label 
+  -- /sys/class/hwmon/hwmon5  name=asus
+
+  -- /sys/class/hwmon/hwmon6  name=ucsi_source_psy_USBC000:001
+
+  -- /sys/class/hwmon/hwmon7  name=ucsi_source_psy_USBC000:002
+
+  -- /sys/class/hwmon/hwmon8  name=ucsi_source_psy_USBC000:003
+
+  -- /sys/class/hwmon/hwmon9  name=mt7921_phy0
+       temp1_input 
+
+===== 4. 可读温度（普通用户即可） =====
+  acpitz     temp1_input      /sys/class/hwmon/hwmon1/temp1_input        45.0 °C
+  nvme       temp1_input      /sys/class/hwmon/hwmon2/temp1_input        41.8 °C
+  nvme       temp2_input      /sys/class/hwmon/hwmon2/temp2_input        41.8 °C
+  nvme       temp3_input      /sys/class/hwmon/hwmon2/temp3_input        41.8 °C
+  amdgpu     temp1_input      /sys/class/hwmon/hwmon3/temp1_input        39.0 °C
+  k10temp    temp1_input      /sys/class/hwmon/hwmon4/temp1_input        41.4 °C
+  mt7921_phy0 temp1_input      /sys/class/hwmon/hwmon9/temp1_input        44.0 °C
+  thermal    thermal_zone0    type=acpitz                                45.0 °C
+
+===== 5. 路线 A：标准 hwmon pwm 是否可写 =====
+  未发现任何 pwm[0-9]（华硕 Zenbook/Vivobook 等消费级机型在 Linux 下常见结果）
+
+===== 6. 路线 B：asus-wmi 平台属性 =====
+  -- /sys/devices/platform/asus-nb-wmi
+     cpufv
+     driver
+     driver_override
+     hwmon
+     input
+     leds
+     modalias
+     platform-profile
+     power
+     subsystem
+     throttle_thermal_policy
+     uevent
+  -- /sys/devices/platform/asus-nb-wmi/hwmon/hwmon5
+     device
+     name
+     power
+     subsystem
+     uevent
+  hwmon 名称为 asus 的目录: /sys/devices/platform/asus-nb-wmi/hwmon/hwmon5
+  /sys/devices/platform/asus-nb-wmi/throttle_thermal_policy 0
+  /sys/devices/platform/asus-nb-wmi/cpufv (不可读)
+  -- platform_profile（quiet/balanced/performance）
+  /sys/devices/platform/asus-nb-wmi/platform-profile/platform-profile-0/choices quiet balanced performance
+  /sys/devices/platform/asus-nb-wmi/platform-profile/platform-profile-0/profile balanced
+
+===== 7. firmware-attributes / asus-armoury =====
+  /sys/class/firmware-attributes/asus-armoury
+  (attributes 目录下若只有 pending_reboot = BIOS 未提供可调项)
+
+===== 8. ACPI / WMI 设备 =====
+  -- 华硕相关 ACPI 设备
+  ASUS2018:00                    uid=(不可读) path=\_SB_.ASUP
+  PNP0C14:00                     uid=ATK path=\_SB_.ATKD
+  PNP0C14:01                     uid=AOD path=\AOD_
+  -- WMI GUID（asus-wmi 用 97845ED0-...-0800200C9A66）
+     05901221-D566-11D1-B2F0-00A0C9062910-2           wmi:05901221-D566-11D1-B2F0-00A0C9062910
+     05901221-D566-11D1-B2F0-00A0C9062910-4           wmi:05901221-D566-11D1-B2F0-00A0C9062910
+     0B3CBB35-E3C2-45ED-91C2-4C5A6D195D1C-1           wmi:0B3CBB35-E3C2-45ED-91C2-4C5A6D195D1C
+     97845ED0-4E6D-11DE-8A39-0800200C9A66-0           wmi:97845ED0-4E6D-11DE-8A39-0800200C9A66
+     ABBC0F6A-8EA1-11D1-00A0-C90629100000-3           wmi:ABBC0F6A-8EA1-11D1-00A0-C90629100000
+
+===== 9. 工具与内核调试接口 =====
+  sensors   : /usr/bin/sensors
+  asusctl   : 未安装
+  nbfc      : 未安装
+  ec_probe  : 未安装
+  iasl      : 未安装
+  acpidump  : 未安装
+  /proc/acpi/call                不存在（acpi_call 未装/未加载）
+  /dev/ec                        不存在（ec_sys 未加载）
+  /sys/kernel/debug/asus-wmi     未挂载（mount -t debugfs none /sys/kernel/debug 后可启用）
+
+===== 10. ACPI 表与日志 =====
+  tables: APIC BGRT CDIT CRAT data DSDT dynamic FACP FACS FIDT FPDT IVRS MCFG MSDM SSDT1 SSDT10 SSDT11 SSDT12 SSDT13 SSDT14 SSDT15 SSDT16 SSDT17 SSDT18 SSDT19 SSDT2 SSDT20 SSDT21 SSDT3 SSDT4 SSDT5 SSDT6 SSDT7 SSDT8 SSDT9 TPM2 VFCT WSMT 
+  [    0.003744] ACPI: WSMT 0x00000000B25DD000 000028 (v01 _ASUS_ Notebook 01072009 AMI  00010013)
+  [    0.003746] ACPI: APIC 0x00000000B25DC000 0000DE (v03 _ASUS_ Notebook 01072009 AMI  00010013)
+  [    0.003765] ACPI: FPDT 0x00000000B25BD000 000044 (v01 _ASUS_ A M I    01072009 AMI  01000013)
+  [    0.076355] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=16
+  [    0.263049] thermal_sys: Registered thermal governor 'fair_share'
+  [    0.263050] thermal_sys: Registered thermal governor 'bang_bang'
+  [    0.263052] thermal_sys: Registered thermal governor 'step_wise'
+  [    0.263053] thermal_sys: Registered thermal governor 'user_space'
+  [    0.263054] thermal_sys: Registered thermal governor 'power_allocator'
+  [    0.433634] acpi LNXTHERM:00: registered as thermal_zone0
+  [    0.433639] ACPI: thermal: Thermal Zone [TZ0] (40 C)
+  [    8.099555] asus_armoury: No matching power limits found for this system
+  [    8.163392] asus_wmi: Initialization: 0x1
+  [    8.163667] asus_wmi: SFUN value: 0x21
+  [    8.163672] asus-nb-wmi asus-nb-wmi: Detected ATK, not ASUSWMI, use DSTS
+  [    8.195509] asus-nb-wmi asus-nb-wmi: Using throttle_thermal_policy for platform_profile support
+  [    8.210095] input: Asus WMI hotkeys as /devices/platform/asus-nb-wmi/input/input10
+  [    8.288341] ACPI: battery: new hook: ASUS Battery Extension
+  [    8.755833] cs35l41-hda i2c-CSC3551:00-cs35l41-hda.0: DSP1: spk-prot: C:\Users\tyang\Desktop\Product Setting\SmartAMP\ASUS\ASUS_Zenbook\UM5302\Tuning_release\220210\UM530
+  [    9.316919] cs35l41-hda i2c-CSC3551:00-cs35l41-hda.1: DSP1: spk-prot: C:\Users\tyang\Desktop\Product Setting\SmartAMP\ASUS\ASUS_Zenbook\UM5302\Tuning_release\220210\UM530
+
+===== 11. 关键判定：WMI DEVS 风扇接口是否存在（Windows 版同源） =====
+  (debugfs 未挂载，尝试自动挂载 /sys/kernel/debug ...)
+  debugfs 仍不可用。备用方案：装 acpi_call 后走 /proc/acpi/call。
+
+===== 12. 实写测试：40% -> 恢复自动 =====
+  debugfs 仍不可用，跳过
+
+===== 结论 =====
+  机型: Zenbook UM5302TA_UM5302TA
+  路线 A (hwmon pwm1): 无 → 走 B/C/D
+  路线 B (asus-wmi pwm1): 存在 asus hwmon → 检查其中是否有 pwm1
+
+  路线优先级（按本报告第 11/12 节结果定）:
+    A. /sys/class/hwmon/*/pwm1 可写           -> 最简，写 0-255
+    B. asus-wmi 注册的 pwm1 / fan_boost_mode  -> 需内核识别 fan_type（ROG/TUF 常见）
+    C. ATK WMI DEVS 直调（与 Windows 版同源）-> debugfs 或 acpi_call 写 DEVS(0x00110013, %)
+    D. EC 直写（nbfc-linux profile）          -> ec_sys + 寄存器偏移，最后手段，风险最高
+
+  报告已保存: /home/Hbuli/linux华硕风扇控制/asusfan-probe-report.txt

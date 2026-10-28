@@ -1,0 +1,39 @@
+[Unit]
+Description=ASUS laptop fan control daemon (asusfanctl)
+Documentation=file:///usr/local/share/doc/asusfanctl/README.md
+# 温度/hwmon 就绪后再启动；debugfs 由 unit 自己挂载
+After=local-fs.target sysinit.target
+Wants=modprobe@asus_wmi.service
+ConditionPathExists=/sys/class/hwmon
+
+[Service]
+Type=simple
+ExecStartPre=/bin/sh -c 'mountpoint -q /sys/kernel/debug || mount -t debugfs none /sys/kernel/debug'
+ExecStart=/usr/local/bin/asusfanctl.py daemon -c /etc/asusfanctl/config.ini
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+
+# 退出/被杀时一定恢复 BIOS 自动控制
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+# --- 加固 ---
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectKernelTunables=no
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX
+SystemCallArchitectures=native
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+# 需要写 sysfs/debugfs，因此只读保护要放宽
+ProtectSystem=full
+ReadWritePaths=/sys /proc/acpi /run
+
+[Install]
+WantedBy=multi-user.target

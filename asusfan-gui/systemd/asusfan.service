@@ -1,0 +1,28 @@
+[Unit]
+Description=ASUS laptop fan control daemon (asusfan)
+Documentation=https://github.com/local/asusfan
+After=local-fs.target sysinit.target
+ConditionPathExists=/sys/class/hwmon
+
+[Service]
+Type=simple
+# 打开 EC 读写接口（失败不影响其它后端）
+ExecStartPre=-/sbin/modprobe ec_sys write_support=1
+ExecStart=/usr/local/bin/asusfan-daemon -c /etc/asusfan/config.ini
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectKernelModules=no
+ProtectControlGroups=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+ProtectSystem=full
+ReadWritePaths=/sys /run /etc/asusfan
+
+[Install]
+WantedBy=multi-user.target

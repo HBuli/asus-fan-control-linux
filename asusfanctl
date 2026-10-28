@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# asusfanctl — 命令行前端（薄封装，真正逻辑在 asusfanctl.py）
+# 安装: install -m755 asusfanctl /usr/local/bin/asusfanctl
+exec python3 "$(dirname "$(readlink -f "$0")")/asusfanctl.py" "$@"
